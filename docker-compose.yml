@@ -1,0 +1,17 @@
+version: '3.8'
+services:
+  web-produccion:
+    image: nginx:alpine
+    container_name: servidor_produccion
+    ports:
+      - "8888:80"  # <--- Cambiado de 8080 a 8888
+    volumes:
+      - ./carpeta_produccion:/usr/share/nginx/html:ro
+
+  web-desarrollo:
+    image: nginx:alpine
+    container_name: servidor_desarrollo
+    ports:
+      - "9999:80"  # <--- Cambiado de 8081 a 9999
+    volumes:
+      - ./carpeta_desarrollo:/usr/share/nginx/html:ro
